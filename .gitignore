@@ -1,0 +1,17 @@
+# dependencies and build output
+node_modules/
+dist/
+.next/
+.vercel/
+*.tsbuildinfo
+next-env.d.ts
+
+# secrets: never upload these (.env.example IS uploaded)
+.env
+.env.local
+.env.*.local
+
+# logs and system files
+*.log
+.DS_Store
+Thumbs.db
