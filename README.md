@@ -29,4 +29,4 @@ Next.js frontend + API Gateway + Auth Service + 8 NestJS microservices, each wit
 
 ## Live URLs
 
-Filled in after deployment (see `URLS.md`).
+See [URLS.md](URLS.md).
