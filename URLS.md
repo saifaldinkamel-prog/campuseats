@@ -11,8 +11,8 @@ Every service has a `GET /health` route. All other routes need the header `x-api
 | reviews-service | Role 1 | waiting |
 | cart-service | Role 2 | https://cs425-cart.vercel.app |
 | orders-service | Role 2 | https://cs425-orders.vercel.app |
-| payments-service | Role 3 | waiting |
-| coupons-service | Role 3 | waiting |
+| payments-service | Role 3 | https://cs425-payments.vercel.app |
+| coupons-service | Role 3 | https://cs425-coupons.vercel.app |
 | delivery-service | Role 4 | https://cs425-delivery.vercel.app |
 | support-service | Role 4 | https://cs425-support.vercel.app |
 
