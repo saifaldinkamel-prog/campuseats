@@ -5,10 +5,10 @@ Every service has a `GET /health` route. All other routes need the header `x-api
 | Service | Owner | URL |
 |---|---|---|
 | Frontend | Role 3 | waiting |
-| API Gateway | Role 1 | waiting |
+| API Gateway | Role 1 | https://cs425-gateway-one.vercel.app |
 | auth-service | Role 2 | https://cs425-auth.vercel.app |
-| menu-service | Role 1 | https://cs425-menu-temp.vercel.app (temporary) |
-| reviews-service | Role 1 | waiting |
+| menu-service | Role 1 | https://cs425-menu.vercel.app |
+| reviews-service | Role 1 | https://cs425-reviews.vercel.app |
 | cart-service | Role 2 | https://cs425-cart.vercel.app |
 | orders-service | Role 2 | https://cs425-orders.vercel.app |
 | payments-service | Role 3 | https://cs425-payments.vercel.app |
