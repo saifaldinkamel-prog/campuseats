@@ -1,0 +1,19 @@
+# Live URLs
+
+Every service has a `GET /health` route. All other routes need the header `x-api-key` (the team key from the private group), except through the gateway.
+
+| Service | Owner | URL |
+|---|---|---|
+| Frontend | Role 3 | waiting |
+| API Gateway | Role 1 | waiting |
+| auth-service | Role 2 | https://cs425-auth.vercel.app |
+| menu-service | Role 1 | https://cs425-menu-temp.vercel.app (temporary) |
+| reviews-service | Role 1 | waiting |
+| cart-service | Role 2 | https://cs425-cart.vercel.app |
+| orders-service | Role 2 | https://cs425-orders.vercel.app |
+| payments-service | Role 3 | waiting |
+| coupons-service | Role 3 | waiting |
+| delivery-service | Role 4 | https://cs425-delivery.vercel.app |
+| support-service | Role 4 | https://cs425-support.vercel.app |
+
+When you deploy your service, replace `waiting` with your URL.
