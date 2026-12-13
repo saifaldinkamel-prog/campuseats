@@ -16,6 +16,6 @@ export class CouponsController {
   @Post()
   @UseGuards(JwtAuthGuard)
   create(@Body() body: unknown, @Req() req: AuthRequest) {
-    return this.gateway.forward('coupons', 'POST', '', body, req.user.sub);
+    return this.gateway.forward('coupons', 'POST', '', body, { userId: req.user.sub });
   }
 }

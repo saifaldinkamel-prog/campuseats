@@ -17,7 +17,7 @@ export class PaymentsController {
   @Get('mine')
   @UseGuards(JwtAuthGuard)
   getMine(@Req() req: AuthRequest) {
-    return this.gateway.forward('payments', 'GET', `?userId=${req.user.sub}`, undefined, req.user.sub);
+    return this.gateway.forward('payments', 'GET', `?userId=${req.user.sub}`, undefined, { userId: req.user.sub });
   }
 
   // The gateway does not keep query strings by itself: add ?coupon= again.
@@ -25,12 +25,12 @@ export class PaymentsController {
   @UseGuards(JwtAuthGuard)
   preview(@Param('orderId') orderId: string, @Query('coupon') coupon: string | undefined, @Req() req: AuthRequest) {
     const query = coupon ? `?coupon=${encodeURIComponent(coupon)}` : '';
-    return this.gateway.forward('payments', 'GET', `/preview/${encodeURIComponent(orderId)}${query}`, undefined, req.user.sub);
+    return this.gateway.forward('payments', 'GET', `/preview/${encodeURIComponent(orderId)}${query}`, undefined, { userId: req.user.sub });
   }
 
   @Post()
   @UseGuards(JwtAuthGuard)
   create(@Body() body: unknown, @Req() req: AuthRequest) {
-    return this.gateway.forward('payments', 'POST', '', body, req.user.sub);
+    return this.gateway.forward('payments', 'POST', '', body, { userId: req.user.sub });
   }
 }
