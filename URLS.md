@@ -4,7 +4,7 @@ Every service has a `GET /health` route. All other routes need the header `x-api
 
 | Service | Owner | URL |
 |---|---|---|
-| Frontend | Role 3 | waiting |
+| Frontend | Role 3 | https://cs425-frontend-murex.vercel.app |
 | API Gateway | Role 1 | https://cs425-gateway-ten.vercel.app |
 | auth-service | Role 2 | https://cs425-auth.vercel.app |
 | menu-service | Role 1 | https://cs425-menu-gamma.vercel.app |
