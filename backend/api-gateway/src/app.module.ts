@@ -15,6 +15,9 @@ import { OrdersController } from './orders.controller.js';
 // Role 3
 import { PaymentsController } from './payments.controller.js';
 import { CouponsController } from './coupons.controller.js';
+// Role 4
+import { DeliveryController } from './delivery.controller.js';
+import { SupportController } from './support.controller.js';
 
 @Module({
   imports: [
@@ -30,6 +33,7 @@ import { CouponsController } from './coupons.controller.js';
     MenuController, ReviewsController,   // Role 1
     CartController, OrdersController,    // Role 2
     PaymentsController, CouponsController, // Role 3
+    DeliveryController, SupportController, // Role 4
   ],
   providers: [GatewayService, JwtAuthGuard],
 })
