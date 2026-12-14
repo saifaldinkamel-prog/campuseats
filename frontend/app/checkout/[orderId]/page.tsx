@@ -47,6 +47,19 @@ export default function CheckoutPage() {
     finally { setBusy(false); }
   }
 
+  // While the payment is pending, ask every 3 seconds if the provider confirmed it.
+  useEffect(() => {
+    if (payment?.status !== 'pending') return;
+    const timer = setInterval(async () => {
+      try {
+        const mine = await api<Payment[]>('/payments/mine');
+        const latest = mine.find(p => p.id === payment.id);
+        if (latest && latest.status !== 'pending') setPayment(latest);
+      } catch { /* try again in 3 seconds */ }
+    }, 3000);
+    return () => clearInterval(timer);
+  }, [payment]);
+
   if (!loggedIn) return <><h1>Checkout</h1><p className="intro">Please <Link href="/login" className="accent">log in</Link> to pay for your order.</p></>;
 
   return <><div className="eyebrow">PAYMENTS SERVICE · CSR PAGE</div><h1>Checkout · order #{orderId}</h1>
@@ -62,9 +75,10 @@ export default function CheckoutPage() {
           <li><span>Discount {applied && <span className="badge">{applied.toUpperCase()}</span>}</span><strong>- {preview.discount} EGP</strong></li>
           <li><span>To pay</span><strong className="accent">{preview.finalAmount} EGP</strong></li>
         </ul> : <p className="muted">Loading price...</p>}
-        {payment
-          ? <p className="note">Waiting for the payment provider... (payment #{payment.id}). The order becomes <b>paid</b> by itself: see <Link href="/payments" className="accent">Payments</Link> or your <Link href="/orders" className="accent">order tracking</Link>.</p>
-          : <button onClick={pay} disabled={busy || !preview} style={{ marginTop: 16 }}>{busy ? 'Paying...' : 'Pay'}</button>}
+        {payment?.status === 'pending' && <p className="note">Waiting for the payment provider... (payment #{payment.id}). This page updates by itself.</p>}
+        {payment?.status === 'succeeded' && <p className="note"><b className="accent">Payment confirmed.</b> Your order is paid: see <Link href="/payments" className="accent">Payments</Link> or <Link href={`/orders/${orderId}/track`} className="accent">track your order</Link>.</p>}
+        {payment?.status === 'failed' && <p className="error" role="alert">Payment failed. You can try again.</p>}
+        {(!payment || payment.status === 'failed') && <button onClick={pay} disabled={busy || !preview} style={{ marginTop: 16 }}>{busy ? 'Paying...' : 'Pay'}</button>}
       </section>
     </div>{error && <p className="error" role="alert">{error}</p>}</>;
 }
