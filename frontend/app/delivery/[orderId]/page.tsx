@@ -18,9 +18,11 @@ export default async function DeliveryPage({ params }: { params: Promise<{ order
   return <><div className="eyebrow">DELIVERY SERVICE · SSR PAGE</div><h1>Delivery · order #{orderId}</h1>
     <p className="intro">Rendered on the server on every request. Refresh to see the latest status.</p>
     {delivery ? <section className="panel"><ul className="items">
-      <li><span>Status</span><span className="badge paid">{delivery.status}</span></li>
+      <li><span>Status</span><span className="badge paid">{delivery.status.replace('_', ' ')}</span></li>
       <li><span>Driver</span><strong>{delivery.driverName}</strong></li>
       <li><span>Address</span><strong>{delivery.address}</strong></li>
       <li><span>Last update</span><strong>{new Date(delivery.updatedAt).toLocaleString()}</strong></li>
-    </ul></section> : <p className="error" role="alert">{error}</p>}</>;
+    </ul></section> : error === 'Delivery not found'
+      ? <p className="muted">No driver yet. A driver is assigned after the order is paid.</p>
+      : <p className="error" role="alert">{error}</p>}</>;
 }

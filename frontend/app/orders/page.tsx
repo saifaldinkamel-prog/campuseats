@@ -23,7 +23,8 @@ export default async function OrdersPage() {
       <div className="section-head"><h2>Order #{order.id}</h2><span className="badge">{order.status.replaceAll('_', ' ')}</span></div>
       <p>{order.items.map(item => item.quantity + ' × ' + item.name).join(', ')}</p>
       <p>{order.total} EGP · {order.address}</p>
-      <Link className="btn" href={'/orders/' + order.id + '/track'}>Track order</Link>
+      <div className="actions"><Link className="btn" href={'/orders/' + order.id + '/track'}>Track order</Link>
+        <Link className="btn secondary" href={'/delivery/' + order.id}>🛵 Delivery</Link></div>
     </section>)}</div>
   </>;
 }

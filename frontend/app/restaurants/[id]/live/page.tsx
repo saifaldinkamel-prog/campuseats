@@ -14,12 +14,19 @@ export default function LiveMenuPage({ params }: { params: Promise<{ id: string 
   const [error, setError] = useState('');
 
   useEffect(() => {
-    // 1. Load the menu once.
-    api<Restaurant>(`/menu/restaurants/${id}`).then(setRestaurant).catch(e => setError((e as Error).message));
+    // 1. Load the menu once (tried again on the next poll if it failed).
+    let menuLoaded = false;
+    async function loadMenu() {
+      setRestaurant(await api<Restaurant>(`/menu/restaurants/${id}`));
+      menuLoaded = true;
+    }
 
     // 2. Poll availability now, then every 5000 ms.
     async function poll() {
-      try { setAvailability(await api<Availability>(`/menu/restaurants/${id}/availability`)); setError(''); }
+      try {
+        if (!menuLoaded) await loadMenu();
+        setAvailability(await api<Availability>(`/menu/restaurants/${id}/availability`)); setError('');
+      }
       catch (e) { setError((e as Error).message); }
     }
     void poll();
