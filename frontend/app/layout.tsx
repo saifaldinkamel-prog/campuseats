@@ -29,8 +29,13 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       </header></div>
       <main className="container">{children}</main>
       <footer><div>
-        <span>© CampusEats · CS425 Service-Oriented Computing team project</span>
-        <span>Next.js → API Gateway → Auth, Menu, Reviews, Cart, Orders, Payments, Coupons, Delivery, Support</span>
+        <span>© 2026 CampusEats</span>
+        <span className="footer-links">
+          <Link href="/restaurants">Restaurants</Link>
+          <Link href="/offers">Offers</Link>
+          <Link href="/support/faq">FAQ</Link>
+          <Link href="/support">Contact support</Link>
+        </span>
       </div></footer>
     </body></html>
   );
