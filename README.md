@@ -30,3 +30,7 @@ Next.js frontend + API Gateway + Auth Service + 8 NestJS microservices, each wit
 ## Live URLs
 
 See [URLS.md](URLS.md).
+
+## Deployment and smoke test
+
+See [DEPLOY.md](DEPLOY.md). To check every live service and page: `node smoke-test.mjs`
