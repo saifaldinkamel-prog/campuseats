@@ -1,6 +1,9 @@
 import Link from 'next/link';
+import { Plus_Jakarta_Sans } from 'next/font/google';
 import NavAuth from '../components/NavAuth';
 import './globals.css';
+
+const font = Plus_Jakarta_Sans({ subsets: ['latin'], variable: '--font-main' });
 
 // Site-wide metadata (Week 4): used as the <title> and description of every page.
 export const metadata = {
@@ -10,22 +13,25 @@ export const metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en"><body>
-      <header className="topbar"><Link href="/" className="brand">CampusEats <span>CS425</span></Link>
+    <html lang="en" className={font.variable}><body>
+      <div className="topbar-wrap"><header className="topbar">
+        <Link href="/" className="brand"><span className="brand-icon">🍔</span><span>Campus<b>Eats</b></span></Link>
         <nav>
-          <Link href="/">Home</Link>
           <Link href="/restaurants">Restaurants</Link>
-          <Link href="/cart">Cart</Link>
-          <Link href="/orders">My Orders</Link>
           <Link href="/offers">Offers</Link>
+          <Link href="/orders">My Orders</Link>
           <Link href="/payments">Payments</Link>
           <Link href="/support">Support</Link>
           <Link href="/drivers">Drivers</Link>
+          <Link href="/cart">🛒 Cart</Link>
           <NavAuth />
         </nav>
-      </header>
+      </header></div>
       <main className="container">{children}</main>
-      <footer>Next.js :3000 → API Gateway :4000 → Auth, Menu, Reviews, Cart, Orders, Payments, Coupons, Delivery, Support</footer>
+      <footer><div>
+        <span>© CampusEats · CS425 Service-Oriented Computing team project</span>
+        <span>Next.js → API Gateway → Auth, Menu, Reviews, Cart, Orders, Payments, Coupons, Delivery, Support</span>
+      </div></footer>
     </body></html>
   );
 }

@@ -32,7 +32,7 @@ export default function NavAuth() {
     router.refresh();
   }
 
-  if (!name) return <Link href="/login">Login</Link>;
+  if (!name) return <Link href="/login" className="nav-login">Login</Link>;
   return <span className="nav-auth"><span className="status online">● {name}</span>
     <button className="secondary" onClick={logout}>Logout</button></span>;
 }

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { cuisineLook } from '../../lib/food';
 
 type Restaurant = { id: number; name: string; cuisine: string; isOpen: boolean; imageUrl: string };
 
@@ -19,13 +20,21 @@ async function getRestaurants(): Promise<Restaurant[]> {
 
 export default async function RestaurantsPage() {
   const restaurants = await getRestaurants();
+  const cuisines = [...new Set(restaurants.map(r => r.cuisine))];
   return <><div className="eyebrow">ISR · REVALIDATE EVERY 60 S · GET /menu/restaurants</div><h1>Restaurants</h1>
     <p className="intro">All campus restaurants. Built once, then refreshed in the background every 60 seconds.</p>
-    <section className="panel">
-      {restaurants.length ? <ul className="items">{restaurants.map(r => <li key={r.id}>
-        <div><strong><Link href={`/restaurants/${r.id}`}>{r.name}</Link></strong>
-          <small><Link href={`/cuisines/${r.cuisine}`}>{r.cuisine}</Link></small></div>
-        <span className={r.isOpen ? 'badge paid' : 'badge'}>{r.isOpen ? 'Open' : 'Closed'}</span></li>)}</ul>
-        : <p className="muted">No restaurants found.</p>}
-    </section></>;
+    {cuisines.length > 0 && <div className="chips">
+      {cuisines.map(c => <Link key={c} href={`/cuisines/${c}`}>{cuisineLook(c).icon} {c}</Link>)}
+      <Link href="/popular">🔥 Popular</Link>
+    </div>}
+    {restaurants.length ? <section className="restaurant-grid">{restaurants.map(r => {
+      const look = cuisineLook(r.cuisine);
+      return <Link key={r.id} href={`/restaurants/${r.id}`} className="restaurant-card">
+        <div className="restaurant-cover photo"><img src={look.image} alt={r.name} />
+          <span className={r.isOpen ? 'badge paid' : 'badge'}>{r.isOpen ? '● Open' : 'Closed'}</span>
+          <span className="cover-icon">{look.icon}</span></div>
+        <div className="restaurant-body"><strong>{r.name}</strong><small>{r.cuisine}</small></div>
+      </Link>;
+    })}</section>
+      : <p className="muted">No restaurants found.</p>}</>;
 }

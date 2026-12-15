@@ -3,6 +3,7 @@ import { FormEvent, useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { api } from '../../lib/api';
+import { itemImage } from '../../lib/food';
 import type { Cart, Order } from '../../lib/types';
 
 export default function CartPage() {
@@ -49,14 +50,17 @@ export default function CartPage() {
   return <>
     <p className="eyebrow">CAMPUS EATS / CART</p>
     <h1>Your cart</h1>
-    {error && <p className="error">{error}</p>}
+    {error === 'Missing token'
+      ? <p className="intro">Please <Link className="accent" href="/login">log in</Link> to see your cart.</p>
+      : error && <p className="error">{error}</p>}
     {!cart && !error && <p>Loading cart…</p>}
     {cart && (cart.items.length === 0 ?
       <p>Your cart is empty. <Link className="accent" href="/restaurants">Browse restaurants</Link></p> :
       <div className="two-column">
         <section className="panel"><h2>Items</h2>
           <ul className="items">{cart.items.map(item => <li key={item.itemId}>
-            <div><strong>{item.name}</strong><small>{item.price} EGP × {item.quantity}</small></div>
+            <div className="item-row"><img className="thumb" src={itemImage(item.name)} alt="" />
+              <div><strong>{item.name}</strong><small>{item.price} EGP × {item.quantity}</small></div></div>
             <div className="actions">
               <button disabled={busy || item.quantity === 1} onClick={() => change(item.itemId, item.quantity - 1)}>−</button>
               <button disabled={busy} onClick={() => change(item.itemId, item.quantity + 1)}>+</button>

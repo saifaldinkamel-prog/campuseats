@@ -1,19 +1,55 @@
 import Link from 'next/link';
+import { cuisineLook } from '../lib/food';
+
+const SECTIONS = [
+  { href: '/restaurants', icon: '🍽️', title: 'Restaurants', text: 'Browse restaurants and their menus' },
+  { href: '/offers', icon: '🏷️', title: 'Offers', text: 'Discount codes you can use today' },
+  { href: '/orders', icon: '📦', title: 'My Orders', text: 'Your orders and their live status' },
+  { href: '/cart', icon: '🛒', title: 'Cart', text: 'Your chosen items before you order' },
+  { href: '/payments', icon: '💳', title: 'Payments', text: 'Your payments and payment methods' },
+  { href: '/support', icon: '💬', title: 'Support', text: 'Questions and chat with support' },
+  { href: '/drivers', icon: '🛵', title: 'Drivers', text: 'The campus delivery drivers' },
+  { href: '/popular', icon: '🔥', title: 'Popular', text: 'What students order the most' },
+];
 
 export default function Home() {
   return <>
-    <div className="eyebrow">CS425 SERVICE-ORIENTED COMPUTING · TEAM PROJECT</div>
-    <h1>Campus<span className="accent">Eats</span></h1>
-    <p className="intro">Order food from campus restaurants: browse menus, add to your cart, order, pay, track the delivery live and chat with support. Every page calls only the API Gateway.</p>
+    <section className="hero with-photo">
+      <div>
+        <span className="eyebrow">🎓 CAMPUS FOOD, DELIVERED</span>
+        <h1>Hungry? Your campus food is one click away.</h1>
+        <p>Order from campus restaurants, pay online, track your delivery live and chat with support, all in one place.</p>
+        <div className="hero-actions">
+          <Link href="/restaurants" className="btn">Order now →</Link>
+          <Link href="/offers" className="btn ghost">See offers</Link>
+        </div>
+      </div>
+      <div className="hero-photo"><img src="/food/hero.jpg" alt="Burger and fries" /></div>
+    </section>
+
+    <div className="section-title"><h2>What are you craving?</h2><Link href="/restaurants">All restaurants →</Link></div>
+    <section className="restaurant-grid" style={{ marginBottom: 44 }}>
+      {[['burgers', 'Burgers'], ['pizza', 'Pizza'], ['drinks', 'Drinks']].map(([slug, label]) =>
+        <Link key={slug} href={`/cuisines/${slug}`} className="restaurant-card">
+          <div className="restaurant-cover photo"><img src={cuisineLook(slug).image} alt={label} />
+            <span className="cover-icon">{cuisineLook(slug).icon}</span></div>
+          <div className="restaurant-body"><strong>{label}</strong><small>See restaurants</small></div>
+        </Link>)}
+    </section>
+
+    <div className="section-title"><h2>How it works</h2></div>
+    <section className="steps">
+      <div className="step"><i>🍽️</i><h3>1. Choose</h3><p>Pick a restaurant and add food to your cart.</p></div>
+      <div className="step"><i>💳</i><h3>2. Pay</h3><p>Pay online, with a discount code if you have one.</p></div>
+      <div className="step"><i>🛵</i><h3>3. Track</h3><p>Follow your order live until it arrives.</p></div>
+      <div className="step"><i>💬</i><h3>4. Get help</h3><p>Chat with support about any order.</p></div>
+    </section>
+
+    <div className="section-title"><h2>Explore CampusEats</h2></div>
     <section className="tiles">
-      <Link href="/restaurants" className="tile"><span>01</span><h2>Restaurants</h2><p>Browse restaurants and their menus</p><b>Open restaurants →</b></Link>
-      <Link href="/cart" className="tile"><span>02</span><h2>Cart</h2><p>Your chosen items before you order</p><b>Open cart →</b></Link>
-      <Link href="/orders" className="tile"><span>03</span><h2>My Orders</h2><p>Your orders and their live status</p><b>Open orders →</b></Link>
-      <Link href="/offers" className="tile"><span>04</span><h2>Offers</h2><p>Discount codes you can use today</p><b>Open offers →</b></Link>
-      <Link href="/payments" className="tile"><span>05</span><h2>Payments</h2><p>Your payments and payment methods</p><b>Open payments →</b></Link>
-      <Link href="/support" className="tile"><span>06</span><h2>Support</h2><p>Questions and chat with support</p><b>Open support →</b></Link>
-      <Link href="/drivers" className="tile"><span>07</span><h2>Drivers</h2><p>The campus delivery drivers</p><b>Open drivers →</b></Link>
-      <Link href="/login" className="tile"><span>08</span><h2>Login</h2><p>Log in or create an account</p><b>Open login →</b></Link>
+      {SECTIONS.map(s => <Link key={s.href} href={s.href} className="tile">
+        <span className="tile-icon">{s.icon}</span><h2>{s.title}</h2><p>{s.text}</p><b>Open →</b>
+      </Link>)}
     </section>
   </>;
 }

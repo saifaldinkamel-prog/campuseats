@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { api } from '../../../lib/api';
+import { cuisineLook, itemImage } from '../../../lib/food';
 type Item = { id: number; restaurantId: number; name: string; price: number; available: boolean };
 type Restaurant = { id: number; name: string; cuisine: string; isOpen: boolean; imageUrl: string; items: Item[] };
 type Summary = { restaurantId: number; average: number; count: number };
@@ -41,29 +42,27 @@ export default async function RestaurantPage({ params }: { params: Promise<{ id:
   const restaurant: Restaurant = await restaurantRes.json();
   const summary: Summary | null = summaryRes.ok ? await summaryRes.json() : null;
 
+  const look = cuisineLook(restaurant.cuisine);
   return <><div className="eyebrow">SSR · GET /menu/restaurants/{id} + /reviews/summary/{id}</div>
-    <h1>{restaurant.name}</h1>
-    <p className="intro">{restaurant.cuisine} · {restaurant.isOpen ? 'Open now' : 'Closed'}
-      {summary && ` · ★ ${summary.average} (${summary.count} reviews)`}</p>
-    <p><Link href={`/restaurants/${restaurant.id}/live`}>Live menu</Link> · <Link href={`/restaurants/${restaurant.id}/review`}>Write a review</Link></p>
-    <section className="panel"><h2>Menu</h2>
-      {restaurant.items.length ? <ul className="items">{restaurant.items.map(item => <li key={item.id}>
-        <div><strong>{item.name}</strong><small>#{item.id} · {item.price} EGP</small></div>
-       <form action={addToCart}>
-  <input type="hidden" name="itemId" value={item.id} />
-
-  <button
-    type="submit"
-    disabled={!item.available || !restaurant.isOpen}
-  >
-    {!restaurant.isOpen
-      ? 'Closed'
-      : item.available
-      ? 'Add to Cart'
-      : 'Sold out'}
-  </button>
-</form>
-</li>)}</ul>
-        : <p className="muted">No items yet.</p>}
-    </section></>;
+    <div className="restaurant-banner"><img src={look.image} alt={restaurant.name} />
+      <div><h1>{look.icon} {restaurant.name}</h1>
+        <p><span style={{ textTransform: 'capitalize' }}>{restaurant.cuisine}</span> · {restaurant.isOpen ? <span className="status online">● Open now</span> : 'Closed'}
+          {summary && ` · ★ ${summary.average} (${summary.count} reviews)`}</p></div>
+    </div>
+    <div className="chips"><Link href={`/restaurants/${restaurant.id}/live`}>⚡ Live menu</Link><Link href={`/restaurants/${restaurant.id}/review`}>⭐ Write a review</Link></div>
+    <div className="section-title"><h2>Menu</h2></div>
+    {restaurant.items.length ? <section className="menu-grid">{restaurant.items.map(item =>
+      <div key={item.id} className={item.available ? 'food-card' : 'food-card sold-out'}>
+        <div className="food-photo"><img src={itemImage(item.name)} alt={item.name} />
+          {!item.available && <span className="badge">Sold out</span>}</div>
+        <div className="food-body"><strong>{item.name}</strong>
+          <div className="food-foot"><span className="price">{item.price} EGP</span>
+            <form action={addToCart}>
+              <input type="hidden" name="itemId" value={item.id} />
+              <button type="submit" disabled={!item.available || !restaurant.isOpen}>
+                {!restaurant.isOpen ? 'Closed' : item.available ? '+ Add' : 'Sold out'}
+              </button>
+            </form></div></div>
+      </div>)}</section>
+      : <p className="muted">No items yet.</p>}</>;
 }

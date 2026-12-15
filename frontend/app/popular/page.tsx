@@ -1,3 +1,5 @@
+import { itemImage } from '../../lib/food';
+
 export const revalidate = 120;
 type Item = { itemId: number; name: string; count: number };
 
@@ -11,7 +13,7 @@ export default async function PopularPage() {
     <section className="panel">
       {!items.length && <p>No orders yet.</p>}
       <ol className="items">{items.map((item, index) => <li key={item.itemId}>
-        <strong>{index + 1}. {item.name}</strong>
+        <div className="item-row"><img className="thumb" src={itemImage(item.name)} alt="" /><strong>{index + 1}. {item.name}</strong></div>
         <span className="badge">{item.count} {item.count === 1 ? 'order' : 'orders'}</span>
       </li>)}</ol>
     </section>
