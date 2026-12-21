@@ -1,12 +1,7 @@
 'use client';
 import { FormEvent, use, useState } from 'react';
 import Link from 'next/link';
-import { api } from '../../../../lib/api';
-
-// The login page saves the JWT; we send it to the gateway as Bearer token.
-function getToken() {
-  return typeof window === 'undefined' ? null : localStorage.getItem('token');
-}
+import { api, getToken } from '../../../../lib/api';
 
 // CSR: an interactive form that needs a login. POST /reviews through the gateway.
 export default function ReviewPage({ params }: { params: Promise<{ id: string }> }) {
@@ -24,7 +19,6 @@ export default function ReviewPage({ params }: { params: Promise<{ id: string }>
     try {
       await api('/reviews', {
         method: 'POST',
-        headers: { Authorization: `Bearer ${token}` },
         body: JSON.stringify({ restaurantId: Number(id), rating: Number(rating), comment }),
       });
       setMessage('Thank you! Your review was saved.'); setComment('');
