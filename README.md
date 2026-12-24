@@ -1,7 +1,36 @@
 # CampusEats
 
-CS425 Service-Oriented Computing team project: a campus food ordering and delivery system.
-Next.js frontend + API Gateway + Auth Service + 8 NestJS microservices, each with its own MongoDB database.
+A campus food ordering and delivery system built with microservices.
+Students browse restaurants, order, pay, follow the delivery live and chat with support.
+
+**Live website:** https://cs425-frontend-murex.vercel.app
+
+![CampusEats home page](docs/screenshots/home.png)
+
+## Features
+
+- Restaurants, menus, reviews and popular items
+- Cart, checkout and discount coupons
+- Payments confirmed by a signed webhook from a simulated payment provider
+- Live order tracking with Server-Sent Events
+- Support chat with long polling, and a live menu with short polling
+- Accounts with JWT login
+
+| Menu | Live order tracking | Support chat |
+|---|---|---|
+| ![Restaurant menu](docs/screenshots/menu.png) | ![Order tracking](docs/screenshots/tracking.png) | ![Support chat](docs/screenshots/support.png) |
+
+## Architecture
+
+```text
+Next.js frontend  ->  API Gateway  ->  Auth Service + 8 NestJS microservices
+                                       each one has its own MongoDB database
+```
+
+The frontend and every service are deployed separately on Vercel.
+The frontend uses static, incremental, server and client rendering, depending on the page.
+
+**Built with:** TypeScript, Next.js, React, NestJS, MongoDB, Vercel
 
 ## Folders and owners
 
@@ -18,6 +47,17 @@ Next.js frontend + API Gateway + Auth Service + 8 NestJS microservices, each wit
 | `backend/coupons-service/` | 4031 | `coupons_db` | Role 3 |
 | `backend/delivery-service/` | 4040 | `delivery_db` | Role 4 |
 | `backend/support-service/` | 4041 | `support_db` | Role 4 |
+
+## Team
+
+| Role | Member | Work |
+|---|---|---|
+| 1 | Ahmed Bahig | Menu, reviews and API gateway |
+| 2 | Shahd Mahmoud | Cart, orders and authentication |
+| 3 | Abdelrahman Osama | Payments, coupons and frontend shell |
+| 4 | Saifaldin Kamel | Delivery and support services, repository and deployment lead |
+
+Team project for the Service-Oriented Computing course (CS425) at MSA University.
 
 ## How we work (GitHub Desktop)
 
