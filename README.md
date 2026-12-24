@@ -48,6 +48,15 @@ The frontend uses static, incremental, server and client rendering, depending on
 | `backend/delivery-service/` | 4040 | `delivery_db` |
 | `backend/support-service/` | 4041 | `support_db` |
 
+## Documentation
+
+| Topic | Document |
+|---|---|
+| Menu, reviews and API gateway | [Open PDF](docs/menu-reviews-and-api-gateway.pdf) |
+| Cart, orders and authentication | [Open PDF](docs/cart-orders-and-authentication.pdf) |
+| Payments, coupons and frontend | [Open PDF](docs/payments-coupons-and-frontend.pdf) |
+| Delivery, support and deployment | [Open PDF](docs/delivery-support-and-deployment.pdf) |
+
 ## Team
 
 Ahmed Bahig, Shahd Mahmoud, Abdelrahman Osama and Saifaldin Kamel.

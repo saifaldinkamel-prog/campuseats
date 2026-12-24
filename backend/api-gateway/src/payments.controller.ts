@@ -2,7 +2,7 @@ import { Body, Controller, Get, Param, Post, Query, Req, UseGuards } from '@nest
 import { GatewayService } from './gateway.service.js';
 import { JwtAuthGuard } from './jwt-auth.guard.js';
 
-// Role 3: forwards /payments routes to payments-service (port 4030).
+// Forwards /payments routes to payments-service (port 4030).
 // req.user is set by JwtAuthGuard from the token: { sub: id, name }.
 type AuthRequest = { user: { sub: number; name: string } };
 

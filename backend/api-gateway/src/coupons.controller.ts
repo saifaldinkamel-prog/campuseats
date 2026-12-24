@@ -2,7 +2,7 @@ import { Body, Controller, Get, Post, Req, UseGuards } from '@nestjs/common';
 import { GatewayService } from './gateway.service.js';
 import { JwtAuthGuard } from './jwt-auth.guard.js';
 
-// Role 3: forwards /coupons routes to coupons-service (port 4031).
+// Forwards /coupons routes to coupons-service (port 4031).
 type AuthRequest = { user: { sub: number; name: string } };
 
 @Controller('coupons')

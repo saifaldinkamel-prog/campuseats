@@ -33,7 +33,7 @@ export class GatewayService {
         method,
         headers,
         body: body === undefined ? undefined : JSON.stringify(body),
-        signal: AbortSignal.timeout(options.timeoutMs ?? 5000), // Role 4 long polling passes 30000
+        signal: AbortSignal.timeout(options.timeoutMs ?? 5000), // Support long polling passes 30000
       });
     } catch {
       throw new ServiceUnavailableException(`${service} service is unavailable`);

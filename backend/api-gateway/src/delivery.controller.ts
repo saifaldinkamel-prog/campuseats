@@ -2,7 +2,7 @@ import { Body, Controller, Get, Param, ParseIntPipe, Patch, Post, Req, UseGuards
 import { GatewayService } from './gateway.service.js';
 import { JwtAuthGuard, type AuthRequest } from './jwt-auth.guard.js';
 
-// Role 4: the drivers list is public, everything else needs a login.
+// The drivers list is public, everything else needs a login.
 @Controller('delivery')
 export class DeliveryController {
   constructor(private readonly gateway: GatewayService) {}

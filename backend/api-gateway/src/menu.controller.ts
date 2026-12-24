@@ -2,7 +2,7 @@ import { Body, Controller, Get, Param, Patch, Post, Req, UseGuards } from '@nest
 import { GatewayService } from './gateway.service.js';
 import { JwtAuthGuard, type AuthRequest } from './jwt-auth.guard.js';
 
-// Role 1: GET routes are public, POST / PATCH need a login.
+// GET routes are public, POST / PATCH need a login.
 @Controller('menu')
 export class MenuController {
   constructor(private readonly gateway: GatewayService) {}

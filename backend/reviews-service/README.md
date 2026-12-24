@@ -1,4 +1,5 @@
 # reviews-service (port 4011, reviews_db)
 
-Owner: Role 1. Only the owner changes this folder.
-See the PDF of that role for exactly what to build here.
+Restaurant reviews and rating summaries.
+
+Documentation: [menu-reviews-and-api-gateway.pdf](../../docs/menu-reviews-and-api-gateway.pdf)

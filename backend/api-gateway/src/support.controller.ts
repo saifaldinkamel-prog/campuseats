@@ -2,7 +2,7 @@ import { Body, Controller, Get, Param, ParseIntPipe, Post, Query, Req, UseGuards
 import { GatewayService } from './gateway.service.js';
 import { JwtAuthGuard, type AuthRequest } from './jwt-auth.guard.js';
 
-// Role 4: the FAQ is public, tickets and chat need a login.
+// The FAQ is public, tickets and chat need a login.
 @Controller('support')
 export class SupportController {
   constructor(private readonly gateway: GatewayService) {}

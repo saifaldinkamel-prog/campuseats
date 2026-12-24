@@ -99,7 +99,7 @@ export class PaymentsService {
     return { received: true };
   }
 
-  // Reads the order from Role 2 and checks that it belongs to the logged-in user.
+  // Reads the order from orders-service and checks that it belongs to the logged-in user.
   private async getOrderFor(orderId: number, userId: number) {
     if (!Number.isInteger(userId) || userId < 1) throw new BadRequestException('Missing x-user-id header');
     const order = await this.callService('ORDERS_SERVICE_URL', 'Order', 'GET', `/orders/${orderId}`) as Order;

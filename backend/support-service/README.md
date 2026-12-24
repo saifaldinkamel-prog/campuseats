@@ -1,4 +1,5 @@
 # support-service (port 4041, support_db)
 
-Owner: Role 4. Only the owner changes this folder.
-See the PDF of that role for exactly what to build here.
+Support tickets, live chat and FAQ.
+
+Documentation: [delivery-support-and-deployment.pdf](../../docs/delivery-support-and-deployment.pdf)

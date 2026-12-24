@@ -2,7 +2,7 @@ import { Body, Controller, Get, Param, Post, Query, Req, UseGuards } from '@nest
 import { GatewayService } from './gateway.service.js';
 import { JwtAuthGuard, type AuthRequest } from './jwt-auth.guard.js';
 
-// Role 1: reading reviews is public, writing one needs a login.
+// Reading reviews is public, writing one needs a login.
 @Controller('reviews')
 export class ReviewsController {
   constructor(private readonly gateway: GatewayService) {}

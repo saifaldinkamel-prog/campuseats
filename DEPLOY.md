@@ -11,7 +11,7 @@ The live URLs are in [URLS.md](URLS.md).
 4. **Project name**: the service name, for example `cs425-delivery`.
 5. **Environment Variables**: add the names from the table below (values are shared in the team's private group, never in Git).
 6. Deploy. Wait for **Ready**, then open `<your-url>/health`. It must return `{ "service": "...", "status": "ok" }`.
-7. Send your live URL to Role 1 (gateway) and Role 4 (URLS.md).
+7. Add the live URL to the gateway environment variables and to URLS.md.
 
 After you change an environment variable, **Redeploy**: a new value is used only after the next deploy.
 

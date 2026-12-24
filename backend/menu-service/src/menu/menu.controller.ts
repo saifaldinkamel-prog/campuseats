@@ -30,7 +30,7 @@ export class MenuController {
   @Get('cuisines/:slug')
   getByCuisine(@Param('slug') slug: string) { return this.menu.getByCuisine(slug); }
 
-  // Used by Role 2 (cart-service): keep the response exactly { id, restaurantId, name, price, available }.
+  // Used by cart-service: keep the response exactly { id, restaurantId, name, price, available }.
   @Get('items/:id')
   getItem(@Param('id', ParseIntPipe) id: number) { return this.menu.getItem(id); }
 

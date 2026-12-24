@@ -6,16 +6,16 @@ import { JwtAuthGuard } from './jwt-auth.guard.js';
 import { LoggerMiddleware } from './logger.middleware.js';
 import { HealthController } from './health.controller.js';
 import { AuthController } from './auth.controller.js';
-// Role 1
+// Menu and reviews
 import { MenuController } from './menu.controller.js';
 import { ReviewsController } from './reviews.controller.js';
-// Role 2
+// Cart, orders and auth
 import { CartController } from './cart.controller.js';
 import { OrdersController } from './orders.controller.js';
-// Role 3
+// Payments and coupons
 import { PaymentsController } from './payments.controller.js';
 import { CouponsController } from './coupons.controller.js';
-// Role 4
+// Delivery and support
 import { DeliveryController } from './delivery.controller.js';
 import { SupportController } from './support.controller.js';
 
@@ -30,10 +30,10 @@ import { SupportController } from './support.controller.js';
   ],
   controllers: [
     HealthController, AuthController,
-    MenuController, ReviewsController,   // Role 1
-    CartController, OrdersController,    // Role 2
-    PaymentsController, CouponsController, // Role 3
-    DeliveryController, SupportController, // Role 4
+    MenuController, ReviewsController,   // Menu and reviews
+    CartController, OrdersController,    // Cart, orders and auth
+    PaymentsController, CouponsController, // Payments and coupons
+    DeliveryController, SupportController, // Delivery and support
   ],
   providers: [GatewayService, JwtAuthGuard],
 })

@@ -1,7 +1,10 @@
 # API Gateway (port 4000)
 
-Owner: Role 1. Other roles only ADD their own controller file and register it in app.module.ts. Only the owner changes this folder.
-See the PDF of that role for exactly what to build here.
+The single public entry point. It checks logins and forwards each request to the right service.
+Each service has its own controller file, registered in `app.module.ts`.
+
+Documentation: [menu-reviews-and-api-gateway.pdf](../../docs/menu-reviews-and-api-gateway.pdf)
+
 
 ## How to add your routes
 

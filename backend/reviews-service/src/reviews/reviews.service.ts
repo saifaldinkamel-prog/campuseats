@@ -31,7 +31,7 @@ export class ReviewsService {
   async create(dto: CreateReviewDto, userId: number) {
     if (!Number.isInteger(userId) || userId < 1) throw new UnauthorizedException('Missing x-user-id');
 
-    // Integration with Role 2: only users with a delivered order from this restaurant can review.
+    // Integration with orders-service: only users with a delivered order from this restaurant can review.
     const orders = await this.getDeliveredOrders(userId);
     if (!orders.some((o) => o.restaurantId === dto.restaurantId)) {
       throw new ForbiddenException('You can only review restaurants you ordered from');

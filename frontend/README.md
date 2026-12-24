@@ -1,16 +1,16 @@
 # Next.js frontend (port 3000)
 
-The shell (layout, navbar, home, login, register, `lib/`, `components/`) belongs to **Role 3**.
-Every role adds **only its own folders** under `app/` and one link in the navbar (`app/layout.tsx`).
+The shell is layout, navbar, home, login, register, `lib/`, `components/`.
+Each area has its own folders under `app/` and a link in the navbar (`app/layout.tsx`).
 
-## Which folder belongs to which role
+## Folders
 
-| Role | Folders under `app/` |
+| Area | Folders under `app/` |
 |---|---|
-| Role 1 | `app/restaurants`, `app/cuisines` |
-| Role 2 | `app/cart`, `app/orders`, `app/popular` |
-| Role 3 | `app/checkout`, `app/payments`, `app/offers` (+ the shell) |
-| Role 4 | `app/support`, `app/delivery`, `app/drivers` |
+| Restaurants and menus | `app/restaurants`, `app/cuisines` |
+| Cart and orders | `app/cart`, `app/orders`, `app/popular` |
+| Payments and offers | `app/checkout`, `app/payments`, `app/offers` |
+| Support and delivery | `app/support`, `app/delivery`, `app/drivers` |
 
 ## Run it
 
