@@ -32,30 +32,25 @@ The frontend uses static, incremental, server and client rendering, depending on
 
 **Built with:** TypeScript, Next.js, React, NestJS, MongoDB, Vercel
 
-## Folders and owners
+## Folders
 
-| Folder | Port | Database | Owner |
-|---|---|---|---|
-| `frontend/` | 3000 | - | Role 3 (shell), every role adds its own pages |
-| `backend/api-gateway/` | 4000 | - | Role 1 |
-| `backend/auth-service/` | 4001 | `auth_db` | Role 2 |
-| `backend/menu-service/` | 4010 | `menu_db` | Role 1 |
-| `backend/reviews-service/` | 4011 | `reviews_db` | Role 1 |
-| `backend/cart-service/` | 4020 | `cart_db` | Role 2 |
-| `backend/orders-service/` | 4021 | `orders_db` | Role 2 |
-| `backend/payments-service/` | 4030 | `payments_db` | Role 3 |
-| `backend/coupons-service/` | 4031 | `coupons_db` | Role 3 |
-| `backend/delivery-service/` | 4040 | `delivery_db` | Role 4 |
-| `backend/support-service/` | 4041 | `support_db` | Role 4 |
+| Folder | Port | Database |
+|---|---|---|
+| `frontend/` | 3000 | - |
+| `backend/api-gateway/` | 4000 | - |
+| `backend/auth-service/` | 4001 | `auth_db` |
+| `backend/menu-service/` | 4010 | `menu_db` |
+| `backend/reviews-service/` | 4011 | `reviews_db` |
+| `backend/cart-service/` | 4020 | `cart_db` |
+| `backend/orders-service/` | 4021 | `orders_db` |
+| `backend/payments-service/` | 4030 | `payments_db` |
+| `backend/coupons-service/` | 4031 | `coupons_db` |
+| `backend/delivery-service/` | 4040 | `delivery_db` |
+| `backend/support-service/` | 4041 | `support_db` |
 
 ## Team
 
-| Role | Member | Work |
-|---|---|---|
-| 1 | Ahmed Bahig | Menu, reviews and API gateway |
-| 2 | Shahd Mahmoud | Cart, orders and authentication |
-| 3 | Abdelrahman Osama | Payments, coupons and frontend shell |
-| 4 | Saifaldin Kamel | Delivery and support services, repository and deployment lead |
+Ahmed Bahig, Shahd Mahmoud, Abdelrahman Osama and Saifaldin Kamel.
 
 Team project for the Service-Oriented Computing course (CS425) at MSA University.
 
